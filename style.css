@@ -1,0 +1,347 @@
+
+/* =========================================
+   CREDITIA PRO - DISEÑO CORPORATIVO
+   ========================================= */
+
+:root {
+    --azul: #102c46;
+    --azul-claro: #17476b;
+    --turquesa: #087f8c;
+    --fondo: #f2f5f9;
+    --blanco: #ffffff;
+    --texto: #243447;
+    --gris: #64748b;
+    --borde: #dce4ec;
+    --sombra: 0 5px 18px rgba(16, 44, 70, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+    color: var(--blanco);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 7px 0 0;
+    color: #d7e6f2;
+    font-size: 15px;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    width: 100%;
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+/* BIENVENIDA */
+
+.bienvenida {
+    background: linear-gradient(135deg, #ffffff, #eaf3f8);
+    border-left: 5px solid var(--turquesa);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: var(--sombra);
+}
+
+.bienvenida h2 {
+    color: var(--azul);
+    margin-top: 0;
+}
+
+.bienvenida p {
+    color: var(--gris);
+}
+
+/* INDICADORES DEL PANEL */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.indicador {
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+.indicador h3 {
+    color: var(--gris);
+    font-size: 15px;
+    margin: 0;
+}
+
+.indicador p {
+    color: var(--turquesa);
+    font-size: 34px;
+    font-weight: bold;
+    margin: 10px 0 0;
+}
+
+/* ACCESOS RAPIDOS */
+
+.accesos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.accesos a {
+    display: inline-block;
+    background: var(--azul);
+    color: var(--blanco);
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.accesos a:hover {
+    background: var(--turquesa);
+    transform: translateY(-2px);
+}
+
+/* MODULOS */
+
+.modulos {
+    background: var(--blanco);
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra);
+}
+
+.modulos h2 {
+    color: var(--azul);
+    border-bottom: 2px solid #e8eef3;
+    padding-bottom: 12px;
+    margin-top: 0;
+}
+
+.modulos h3 {
+    color: var(--turquesa);
+    margin-top: 28px;
+}
+
+/* FORMULARIOS */
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    color: var(--azul);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--turquesa);
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.12);
+}
+
+textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+/* BOTONES */
+
+button {
+    background: var(--azul);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 19px;
+    margin: 8px 7px 8px 0;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--turquesa);
+    transform: translateY(-1px);
+}
+
+/* TARJETAS DE CLIENTES E HISTORIAL */
+
+.cliente {
+    background: #f8fafc;
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--turquesa);
+    border-radius: 9px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.cliente strong {
+    color: var(--azul);
+    font-size: 16px;
+}
+
+.cliente p {
+    color: var(--gris);
+    overflow-wrap: anywhere;
+}
+
+/* RESULTADOS */
+
+#resultadoEvaluacion {
+    background: #f8fafc;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#resultadoEvaluacion h3 {
+    color: var(--azul);
+}
+
+#resultadoEvaluacion h4 {
+    color: var(--turquesa);
+}
+
+#resultadoEvaluacion li {
+    margin-bottom: 7px;
+}
+
+/* INFORMES */
+
+.informes {
+    background: #edf5f8;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+.informes h3 {
+    margin-top: 0;
+    color: var(--azul);
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background: var(--azul);
+    color: #d7e6f2;
+    padding: 22px;
+    text-align: center;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+/* ADAPTACION A CELULARES */
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 22px 12px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    main {
+        padding: 0 10px;
+        margin-top: 15px;
+    }
+
+    .modulos,
+    .bienvenida {
+        padding: 17px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .accesos {
+        flex-direction: column;
+    }
+
+    .accesos a {
+        text-align: center;
+    }
+
+    button {
+        width: 100%;
+        margin: 7px 0;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+/* IMPRESION */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    button {
+        display: none;
+    }
+}

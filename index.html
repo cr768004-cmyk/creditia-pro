@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102c46">
+    <title>CreditIA Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>CreditIA Pro</h1>
+    <p>Plataforma de análisis cualitativo de crédito</p>
+</header>
+
+<main>
+
+    <!-- PANEL PRINCIPAL -->
+    <section class="bienvenida" id="inicio">
+        <h2>Panel principal</h2>
+        <p>Gestión inteligente de evaluaciones crediticias</p>
+
+        <div class="dashboard">
+            <div class="indicador">
+                <h3>Clientes registrados</h3>
+                <p id="totalClientes">0</p>
+            </div>
+
+            <div class="indicador">
+                <h3>Evaluaciones realizadas</h3>
+                <p id="totalEvaluaciones">0</p>
+            </div>
+        </div>
+
+        <h3>Accesos rápidos</h3>
+
+        <nav class="accesos">
+            <a href="#registro">Registrar cliente</a>
+            <a href="#clientes">Buscar clientes</a>
+            <a href="#evaluacion">Nueva evaluación</a>
+            <a href="#historial">Consultar historial</a>
+            <a href="#informes">Generar informes</a>
+        </nav>
+    </section>
+
+    <!-- REGISTRO Y CLIENTES -->
+    <section class="modulos" id="registro">
+        <h2>1. Registro de clientes</h2>
+
+        <input id="nombre" placeholder="Nombres y apellidos">
+        <input id="cedula" placeholder="Identificación">
+
+        <select id="tipoCredito">
+            <option value="">Tipo de crédito</option>
+            <option>Microcrédito</option>
+            <option>Agropecuario</option>
+            <option>Consumo</option>
+            <option>Pyme</option>
+        </select>
+
+        <button onclick="guardarCliente()">Guardar cliente</button>
+
+        <h2 id="clientes">2. Clientes registrados</h2>
+
+        <input
+            id="busqueda"
+            placeholder="Buscar por cédula o apellido"
+            oninput="buscarCliente()"
+        >
+
+        <div id="resultados"></div>
+
+        <h3 id="historial">Historial de evaluaciones</h3>
+
+        <select id="clienteHistorial">
+            <option value="">Seleccionar cliente para consultar historial</option>
+        </select>
+
+        <button onclick="consultarHistorial()">
+            Consultar historial
+        </button>
+
+        <div id="historialEvaluaciones"></div>
+    </section>
+
+    <!-- EVALUACIÓN CUALITATIVA -->
+    <section class="modulos" id="evaluacion">
+
+        <h2>3. Evaluación cualitativa</h2>
+
+        <label>Seleccionar cliente</label>
+        <select id="clienteEvaluar">
+            <option value="">Seleccionar cliente</option>
+        </select>
+
+        <h3>1. Estabilidad</h3>
+
+        <label>Antigüedad de residencia</label>
+        <select id="residencia">
+            <option value="">Seleccionar</option>
+            <option>Más de 2 años</option>
+            <option>Entre 1 y 2 años</option>
+            <option>Menos de 1 año</option>
+        </select>
+
+        <label>Antigüedad del negocio</label>
+        <select id="negocio">
+            <option value="">Seleccionar</option>
+            <option>Más de 2 años</option>
+            <option>Entre 1 y 2 años</option>
+            <option>Menos de 1 año</option>
+        </select>
+
+        <label>Vivienda</label>
+        <select id="vivienda">
+            <option value="">Seleccionar</option>
+            <option>Propia</option>
+            <option>Familiar</option>
+            <option>Arrendada</option>
+        </select>
+
+        <label>Procedencia de la zona</label>
+        <select id="procedencia">
+            <option value="">Seleccionar</option>
+            <option>Reside en su zona de origen</option>
+            <option>Proviene de otra zona</option>
+        </select>
+
+        <label>Clasificación de estabilidad</label>
+        <select id="clasificacionEstabilidad">
+            <option value="">Seleccionar clasificación</option>
+            <option>Favorable</option>
+            <option>Requiere verificación</option>
+            <option>Desfavorable</option>
+        </select>
+
+        <textarea
+            id="observacionesEstabilidad"
+            placeholder="Observaciones sobre estabilidad y arraigo"
+        ></textarea>
+
+        <h3>2. Responsabilidad en pagos</h3>
+
+        <label>Clasificación</label>
+        <select id="clasificacionPagos">
+            <option value="">Seleccionar clasificación</option>
+            <option>Favorable</option>
+            <option>Requiere verificación</option>
+            <option>Desfavorable</option>
+        </select>
+
+        <textarea
+            id="pagos"
+            placeholder="Describir hábitos de pago y cumplimiento de compromisos"
+        ></textarea>
+
+        <h3>3. Reputación</h3>
+
+        <label>Clasificación</label>
+        <select id="clasificacionReputacion">
+            <option value="">Seleccionar clasificación</option>
+            <option>Favorable</option>
+            <option>Requiere verificación</option>
+            <option>Desfavorable</option>
+        </select>
+
+        <textarea
+            id="reputacion"
+            placeholder="Referencias personales, comerciales y comunitarias"
+        ></textarea>
+
+        <h3>4. Habilidad empresarial</h3>
+
+        <label>Clasificación</label>
+        <select id="clasificacionHabilidad">
+            <option value="">Seleccionar clasificación</option>
+            <option>Favorable</option>
+            <option>Requiere verificación</option>
+            <option>Desfavorable</option>
+        </select>
+
+        <textarea
+            id="habilidad"
+            placeholder="Experiencia, conocimiento y administración del negocio"
+        ></textarea>
+
+        <h3>Observaciones de visita</h3>
+
+        <textarea
+            id="observaciones"
+            placeholder="Hallazgos y verificaciones de campo"
+        ></textarea>
+
+        <button onclick="guardarEvaluacion()">
+            Guardar evaluación
+        </button>
+
+        <div id="resultadoEvaluacion"></div>
+
+        <div class="informes" id="informes">
+            <h3>Informes CreditIA Pro</h3>
+
+            <button onclick="generarInforme('completo')">
+                Descargar informe completo PDF
+            </button>
+
+            <button onclick="generarInforme('ejecutivo')">
+                Descargar informe ejecutivo PDF
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>CreditIA Pro © 2026</footer>
+
+<script src="app.js"></script>
+
+<script>
+    // ACTUALIZAR INDICADORES DEL PANEL
+
+    function actualizarPanel() {
+        try {
+            const clientes = JSON.parse(
+                localStorage.getItem("creditia_clientes") || "[]"
+            );
+
+            const evaluaciones = JSON.parse(
+                localStorage.getItem("creditia_evaluaciones") || "[]"
+            );
+
+            document.getElementById("totalClientes").textContent =
+                Array.isArray(clientes) ? clientes.length : 0;
+
+            document.getElementById("totalEvaluaciones").textContent =
+                Array.isArray(evaluaciones) ? evaluaciones.length : 0;
+
+        } catch (error) {
+            console.error("Error al actualizar el panel:", error);
+        }
+    }
+
+    // ACTUALIZAR DESPUÉS DE REGISTRAR CLIENTES
+
+    const guardarClienteAnterior = window.guardarCliente;
+
+    window.guardarCliente = function() {
+        guardarClienteAnterior();
+        actualizarPanel();
+    };
+
+    // ACTUALIZAR DESPUÉS DE GUARDAR EVALUACIONES
+
+    const guardarEvaluacionAnterior = window.guardarEvaluacion;
+
+    window.guardarEvaluacion = function() {
+        guardarEvaluacionAnterior();
+        actualizarPanel();
+    };
+
+    // CARGA INICIAL
+
+    actualizarPanel();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function () {
+                console.log("CreditIA Pro: servicio offline preparado");
+            })
+            .catch(function (error) {
+                console.error("Error al activar el servicio:", error);
+            });
+    });
+}
+</script>
+</body>
+</html>
